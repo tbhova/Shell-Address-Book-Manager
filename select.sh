@@ -31,4 +31,4 @@ selection=$(dialog \
   
 clear
   
-echo ${lineNumbers[$selection-1]} git co
+echo ${lineNumbers[$selection-1]}
