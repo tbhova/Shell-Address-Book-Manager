@@ -1,3 +1,3 @@
 #!/bin/bash
 
-echo search $1
+awk -f searchForKey.awk -v awk_key="$1" < addressBook.data
