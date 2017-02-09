@@ -7,7 +7,7 @@ function help() (
 function checkFile() (
 	if ! [ -f ./addressBook.data ]
 	then
-		echo "name\taddress\tphone\temail" > addressBook.data
+		echo "name	address	phone	email" > addressBook.data
 	fi
 )
 
