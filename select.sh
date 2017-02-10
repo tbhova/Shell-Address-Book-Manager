@@ -31,6 +31,6 @@ selection=$(dialog \
   2>&1 1>&3)
 exec 3>&-
   
-clear
+#clear
   
 exit ${lineNumbers[$selection-1]}
