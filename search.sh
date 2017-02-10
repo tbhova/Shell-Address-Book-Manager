@@ -1,4 +1,11 @@
 #!/bin/bash
 
 # prints line matches using awk
-awk -f searchForKey.awk -v awk_key="$1" < addressBook.data
+results=`awk -f searchForKey.awk -v awk_key="$1" < addressBook.data`
+
+if [ -z "$results" ]
+then
+    echo "No records found for key: $1"
+else
+    echo "$results"
+fi
