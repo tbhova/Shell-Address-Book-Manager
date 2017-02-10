@@ -1,16 +1,14 @@
 #!/bin/bash
 
-echo select $1
-
+# get line numbers of matches
 readarray lineNumbers <<< "`awk -f searchForKey.awk -v awk_key="$1" -v awk_lineNumbers=1 < addressBook.data`"
+
+# get data for matches
 readarray matchingLines <<< "`awk -f searchForKey.awk -v awk_key="$1" < addressBook.data`"
-echo $lineNumbers
-echo ${lineNumbers[1]}
 
 
-i=0
-
-menuOptions=() #(1 "Opt1" 2 "Opt2" 3 "O3")
+i=0 # current menuOptions array index
+menuOptions=()
 for record in "${matchingLines[@]}"
 do
    menuOptions[$i]=`expr $i / 2 + 1`
@@ -19,7 +17,7 @@ do
    i=`expr $i + 1`
 done
 
-
+# display dialog with matching records as options and save selection
 exec 3>&1
 selection=$(dialog \
   --backtitle "Electronic Address Book" \
@@ -31,6 +29,7 @@ selection=$(dialog \
   2>&1 1>&3)
 exec 3>&-
   
-#clear
-  
+clear
+
+# subtract 1 to adjust for 0 based indexing
 exit ${lineNumbers[$selection-1]}

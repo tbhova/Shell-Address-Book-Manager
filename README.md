@@ -10,3 +10,5 @@
 [Dialog Box examples](http://linuxcommand.org/lc3_adv_dialog.php)
 
 [Dialog Form Option Example](http://www.linuxquestions.org/questions/linux-general-1/how-to-create-multiple-input-box-in-same-window-using-dialog-4175426474/)
+
+[Replace tabs and newlines with spaces using sed](http://serverfault.com/questions/431167/sed-replace-all-tabs-and-spaces-with-a-single-space)

@@ -1,7 +1,10 @@
 #!/bin/awk
 
+# print each of the 4 fields of the record on line number "awk_lineNumber"
+
 BEGIN {
-	FS="\t";
+    # tab field separators
+    FS="\t";
 }
 
 {
