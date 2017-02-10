@@ -1,5 +1,7 @@
 #!/bin/bash
 
+echo select $1
+
 readarray lineNumbers <<< "`awk -f searchForKey.awk -v awk_key="$1" -v awk_lineNumbers=1 < addressBook.data`"
 readarray matchingLines <<< "`awk -f searchForKey.awk -v awk_key="$1" < addressBook.data`"
 echo $lineNumbers
@@ -27,8 +29,8 @@ selection=$(dialog \
   --menu "Please select:" 0 0 `expr $i / 2`\
   "${menuOptions[@]}" \
   2>&1 1>&3)
-  exec 3>&-
+exec 3>&-
   
 clear
   
-echo ${lineNumbers[$selection-1]}
+exit ${lineNumbers[$selection-1]}
