@@ -6,6 +6,12 @@ $"./select.sh" "$1"
 # select command above returns the line number
 lineNumber=$?
 
+if [ $lineNumber -eq 0 ]
+then
+    echo "No records were modified"
+    exit 0
+fi
+
 # get the attributes of the record on the line number into an array
 readarray attributes <<< "`awk -f getAttributes.awk -v awk_lineNumber="$lineNumber" < addressBook.data`"
 
@@ -48,4 +54,6 @@ rm addressBook.data
 
 mv addressBook addressBook.data
 
-echo "Entry successfully editted"
+echo "Record successfully editted"
+
+exit 0

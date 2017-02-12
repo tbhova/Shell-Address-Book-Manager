@@ -28,4 +28,4 @@ email=`removeTabs "$email"`
 # append new entry to data file
 echo -e "$name\t$address\t$phone\t$email" >> addressBook.data
 
-echo "Entry added to address book."
+echo "Record added to address book."

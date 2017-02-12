@@ -27,9 +27,17 @@ selection=$(dialog \
   --menu "Please select:" 0 0 `expr $i / 2`\
   "${menuOptions[@]}" \
   2>&1 1>&3)
+  
+  exitStatus=$?
 exec 3>&-
   
 clear
+
+case $exitStatus in
+1 | 255) # Cancel or ESC
+    exit 0 #invalid line number
+    ;;
+esac
 
 # subtract 1 to adjust for 0 based indexing
 exit ${lineNumbers[$selection-1]}
