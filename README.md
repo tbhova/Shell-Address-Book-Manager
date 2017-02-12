@@ -25,4 +25,7 @@ The add functionality will allow an entry record to be inserted, but it cannot b
 
 ## Duplicate Entries
 
+## Copy-Pasted Code
+Sorry, but it happened a few places
+
 # Assumtions

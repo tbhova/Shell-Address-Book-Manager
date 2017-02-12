@@ -5,27 +5,59 @@ function removeTabs() (
     echo -e $1 | sed -e "s/[[:space:]]\+/ /g"
 )
 
-echo "Add record to address book"
+# show an edit dialog with the attributes as editable
+# save output to file
+dialog \
+  --backtitle "Electronic Address Book" \
+  --title "Add New Record to Address Book" \
+  --clear \
+  --form "Enter Record Attributes" 15 50 4 \
+  "Name:"       1 1 "" 1 9 40 0 \
+  "Address:"    2 1 "" 2 9 40 0 \
+  "Phone:"      3 1 "" 3 9 40 0 \
+  "Email:"      4 1 "" 4 9 40 0 \
+  2>tmpNewEntry.data
+  
+exitStatus=$?
 
-echo "Enter Name: "
-read name
-name=`removeTabs "$name"`
+clear
 
+case $exitStatus in
+1 | 255) # ctrl c or ESC
+    echo "No record added"
+    exit 0;
+esac
 
-echo "Enter Address: "
-read address
-address=`removeTabs "$address"`
+#remove blank lines
+cat tmpNewEntry.data | grep . > tmpNewEntry
 
+# put user entered data into an array
+readarray newData < tmpNewEntry
 
-echo "Enter Phone: "
-read phone
-phone=`removeTabs "$phone"`
+unset isEmpty
+# trim new lines addded by readarray
+for i in 0 1 2 3
+do
+    newData[$i]=`removeTabs "${newData[$i]}"`
+    if ! [ -z "${newData[$i]}" ]
+    then
+        isEmpty=0
+    fi
+done
 
-echo "Enter Email: "
-read email
-email=`removeTabs "$email"`
+rm tmpNewEntry
+rm tmpNewEntry.data
+
+if [ -z "$isEmpty" ]
+then
+    echo "Empty records cannot be added to the address book"
+    exit 0
+fi
+
 
 # append new entry to data file
-echo -e "$name\t$address\t$phone\t$email" >> addressBook.data
+echo -e "${newData[0]}\t${newData[1]}\t${newData[2]}\t${newData[3]}" >> addressBook.data
 
 echo "Record added to address book."
+
+exit 0
