@@ -15,19 +15,28 @@ fi
 # get the attributes of the record on the line number into an array
 readarray attributes <<< "`awk -f getAttributes.awk -v awk_lineNumber="$lineNumber" < addressBook.data`"
 
+# trim new lines addded by readarray
+for i in 0 1 2 3
+do
+    attributes[$i]=`echo ${attributes[$i]} | tr -d '\n'`
+done
+
 # show an edit dialog with the attributes as editable
 # save output to file
 dialog \
   --backtitle "Electronic Address Book" \
   --title "Edit Record Data" \
-  --form "Update Record Attributes" 15 60 4 \
-  "Name:"       1 1 "${attributes[0]}" 1 25 25 30 \
-  "Address:"    2 1 "${attributes[1]}" 2 25 25 30 \
-  "Phone:"      3 1 "${attributes[2]}" 3 25 25 30 \
-  "Email:"      4 1 "${attributes[3]}" 4 25 25 30 \
+  --clear \
+  --form "Update Record Attributes" 15 50 4 \
+  "Name:"       1 1 "${attributes[0]}" 1 9 40 0 \
+  "Address:"    2 1 "${attributes[1]}" 2 9 40 0 \
+  "Phone:"      3 1 "${attributes[2]}" 3 9 40 0 \
+  "Email:"      4 1 "${attributes[3]}" 4 9 40 0 \
   2>tmpNewEntry.data
   
 exitStatus=$?
+
+clear
 
 case $exitStatus in
 1 | 255) # ctrl c or ESC
@@ -41,6 +50,7 @@ cat tmpNewEntry.data | grep . > tmpNewEntry
 # put user entered data into an array
 readarray newData < tmpNewEntry
 
+# trim new lines addded by readarray
 for i in 0 1 2 3
 do
     newData[$i]=`echo ${newData[$i]} | tr -d '\n'`

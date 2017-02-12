@@ -17,8 +17,9 @@ do
    i=`expr $i + 1`
 done
 
+exec 3>&1 # open fd
+
 # display dialog with matching records as options and save selection
-exec 3>&1
 selection=$(dialog \
   --backtitle "Electronic Address Book" \
   --title "Select a Record" \
@@ -28,8 +29,9 @@ selection=$(dialog \
   "${menuOptions[@]}" \
   2>&1 1>&3)
   
-  exitStatus=$?
-exec 3>&-
+exitStatus=$?
+
+exec 3>&- # close fd
   
 clear
 
