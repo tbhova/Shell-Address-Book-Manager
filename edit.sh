@@ -27,16 +27,19 @@ cat tmpNewEntry.data | grep . > tmpNewEntry
 # put user entered data into an array
 readarray newData < tmpNewEntry
 
+for i in 0 1 2 3
+do
+    newData[$i]=`echo ${newData[$i]} | tr -d '\n'`
+done
+
 rm tmpNewEntry
 rm tmpNewEntry.data
 
-# line to replace in file
-newLine="${newData[0]}\t${newData[1]}\t${newData[2]}\t${newData[3]}"
 
 # leave the first part of the file unchanged
 cat addressBook.data | head -n`expr $lineNumber - 1` > addressBook
 # place new, editted line
-echo -e $newLine >> addressBook
+printf "%s\t%s\t%s\t%s\n" "${newData[0]}" "${newData[1]}" "${newData[2]}" "${newData[3]}" >> addressBook
 # leave the last part of the file unchanged
 cat addressBook.data | tail -n+`expr $lineNumber + 1` >> addressBook
 
