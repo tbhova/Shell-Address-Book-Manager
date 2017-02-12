@@ -6,6 +6,21 @@ readarray lineNumbers <<< "`awk -f searchForKey.awk -v awk_key="$1" -v awk_lineN
 # get data for matches
 readarray matchingLines <<< "`awk -f searchForKey.awk -v awk_key="$1" < addressBook.data`"
 
+function removeTabs() (
+    # replace any white space with a since space (removes tabs and new lines)
+    echo -e $1 | sed -e "s/[[:space:]]\+/ /g"
+)
+
+echo $matchingLines
+if [ -z "`removeTabs "$matchingLines"`" ]
+then
+    dialog \
+      --backtitle "Electronic Address Book" \
+      --title "No Records Found" \
+      --infobox "No Matching Record found for key: $1" 0 0
+    exit 0
+fi
+
 
 i=0 # current menuOptions array index
 menuOptions=()
