@@ -47,3 +47,5 @@ cat addressBook.data | tail -n+`expr $lineNumber + 1` >> addressBook
 rm addressBook.data
 
 mv addressBook addressBook.data
+
+echo "Entry successfully editted"
