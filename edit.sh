@@ -20,12 +20,20 @@ readarray attributes <<< "`awk -f getAttributes.awk -v awk_lineNumber="$lineNumb
 dialog \
   --backtitle "Electronic Address Book" \
   --title "Edit Record Data" \
-  --form "Update Record Attributes" 25 60 4 \
+  --form "Update Record Attributes" 15 60 4 \
   "Name:"       1 1 "${attributes[0]}" 1 25 25 30 \
   "Address:"    2 1 "${attributes[1]}" 2 25 25 30 \
   "Phone:"      3 1 "${attributes[2]}" 3 25 25 30 \
   "Email:"      4 1 "${attributes[3]}" 4 25 25 30 \
   2>tmpNewEntry.data
+  
+exitStatus=$?
+
+case $exitStatus in
+1 | 255) # ctrl c or ESC
+    echo "Record not editted"
+    exit 0;
+esac
 
 #remove blank lines
 cat tmpNewEntry.data | grep . > tmpNewEntry
