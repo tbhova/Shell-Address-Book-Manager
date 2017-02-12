@@ -45,7 +45,8 @@ clear
 
 case $exitStatus in
 1 | 255) # ctrl c or ESC
-    echo "Record not editted"
+    echo "Record not edited"
+    rm tmpNewEntry.data
     exit 0;
 esac
 
@@ -55,7 +56,7 @@ cat tmpNewEntry.data | grep . > tmpNewEntry
 # put user entered data into an array
 readarray newData < tmpNewEntry
 
-# trim new lines addded by readarray
+# trim new lines added by readarray
 for i in 0 1 2 3
 do
     newData[$i]=`removeTabs "${newData[$i]}"`
@@ -67,7 +68,7 @@ rm tmpNewEntry.data
 
 # leave the first part of the file unchanged
 cat addressBook.data | head -n`expr $lineNumber - 1` > addressBook
-# place new, editted line
+# place new, edited line
 printf "%s\t%s\t%s\t%s\n" "${newData[0]}" "${newData[1]}" "${newData[2]}" "${newData[3]}" >> addressBook
 # leave the last part of the file unchanged
 cat addressBook.data | tail -n+`expr $lineNumber + 1` >> addressBook
@@ -77,6 +78,6 @@ rm addressBook.data
 
 mv addressBook addressBook.data
 
-echo "Record successfully editted"
+echo "Record successfully edited"
 
 exit 0

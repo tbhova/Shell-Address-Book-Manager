@@ -1,7 +1,7 @@
 #!/bin/bash
 
 function removeTabs() (
-    # replace any white space with a since space (removes tabs and new lines)
+    # replace any white space with single space (removes tabs and new lines too)
     echo -e $1 | sed -e "s/[[:space:]]\+/ /g"
 )
 
@@ -25,6 +25,7 @@ clear
 case $exitStatus in
 1 | 255) # ctrl c or ESC
     echo "No record added"
+    rm tmpNewEntry.data
     exit 0;
 esac
 
@@ -35,7 +36,7 @@ cat tmpNewEntry.data | grep . > tmpNewEntry
 readarray newData < tmpNewEntry
 
 unset isEmpty
-# trim new lines addded by readarray
+# trim new lines added by readarray
 for i in 0 1 2 3
 do
     newData[$i]=`removeTabs "${newData[$i]}"`
