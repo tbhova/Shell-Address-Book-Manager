@@ -1,5 +1,10 @@
 #!/bin/bash
 
+function removeTabs() (
+    # replace any white space with a since space (removes tabs and new lines)
+    echo -e $1 | sed -e "s/[[:space:]]\+/ /g"
+)
+
 # call select dialog
 $"./select.sh" "$1"
 
@@ -18,7 +23,7 @@ readarray attributes <<< "`awk -f getAttributes.awk -v awk_lineNumber="$lineNumb
 # trim new lines addded by readarray
 for i in 0 1 2 3
 do
-    attributes[$i]=`echo ${attributes[$i]} | tr -d '\n'`
+    attributes[$i]=`removeTabs "${attributes[$i]}"`
 done
 
 # show an edit dialog with the attributes as editable
@@ -53,7 +58,7 @@ readarray newData < tmpNewEntry
 # trim new lines addded by readarray
 for i in 0 1 2 3
 do
-    newData[$i]=`echo ${newData[$i]} | tr -d '\n'`
+    newData[$i]=`removeTabs "${newData[$i]}"`
 done
 
 rm tmpNewEntry
