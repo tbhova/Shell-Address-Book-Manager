@@ -21,11 +21,34 @@
 Simply put, don't run more than 1 of this script at once
 
 ## Incomplete Records
-The add functionality will allow an entry record to be inserted, but it cannot be looked up afterwards.
+The add functionality will not allow an entry record to be inserted
 
 ## Duplicate Entries
+These are allowed an either can be removed or modified
 
 ## Copy-Pasted Code
 Sorry, but it happened a few places
 
+## Sorting/Ordering
+This is not done because there was no requirement to do so
+
+## Empty-ish keys
+Completely empty records cannot be entered, but a records with only an email may be entered. Since lookup is not performed on the email field, this record cannot be retrieved.
+
 # Assumtions
+
+## Options/Arguments
+
+### Key Argument for Lookup, Edit, and Remove
+If there is white space, double quote this so that the script can retrieve it as one argument.
+If a key with white space is given with white space, either the program usage will be displayed or only the first word will be used.
+
+### Example usage
+
+Look up records containing Bob Kramer: ```./abook.sh "Bob Kramer"``` This will also find keys like ***Dr.Bob Kramers***
+
+Select a record to edit containing Bob Kramer: ```./abook.sh -e "Bob Kramer"```
+
+Select a record to remove containing Bob Kramer: ```./abook.sh -r "Bob Kramer"```
+
+Add a record: ```./abook.sh -a```
