@@ -17,7 +17,7 @@ then
     dialog \
       --backtitle "Electronic Address Book" \
       --title "No Records Found" \
-      --infobox "No Matching Record found for key: $1" 0 0
+      --infobox "No matching record found for key: $1" 0 0
     exit 0
 fi
 
